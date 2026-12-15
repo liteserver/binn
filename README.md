@@ -221,6 +221,13 @@ For performance reasons, the read functions do not fully check the integrity of 
 
 So it is highly recommended to check the buffer integrity once data is received from the network or read from a file
 
+Prefer the secure functions that take the buffer size:
+
+* `binn_load_ex` and `binn_open_ex` to load a buffer into a binn value
+* `binn_is_valid_ex` to validate the buffer before using the raw read functions
+
+`binn_load` and `binn_open` are unsecure and deprecated: they don't know the buffer size
+
 Apart from checking for a valid buffer, we recommend to discard messages smaller than 4 bytes, despite messages with just
 3 bytes (an empty list) being valid. This is due to a bug that was introduced when making the serialization smaller.
 
