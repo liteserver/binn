@@ -199,13 +199,15 @@ loc_integer:
 
 /*************************************************************************************/
 
-json_t * APIENTRY binn_to_json_obj(void *base) {
+json_t * APIENTRY binn_to_json_obj(void *base, int size) {
   binn item;
 
   if (binn_is_struct(base))
     return binn_to_json_obj2((binn*)base);
 
-  binn_load(base, &item);
+  if (binn_load_ex(base, size, &item) == FALSE)
+    return NULL;
+
   return binn_to_json_obj2(&item);
 
 }
@@ -228,10 +230,11 @@ binn * APIENTRY json_to_binn(char *json_str) {
 
 /*************************************************************************************/
 
-char * APIENTRY binn_to_json(void *base) {
+char * APIENTRY binn_to_json(void *base, int size) {
   json_t *json; char *ptr;
 
-  json = binn_to_json_obj(base);
+  json = binn_to_json_obj(base, size);
+  if (json == NULL) return NULL;
   ptr = json_dumps(json, JSON_PRESERVE_ORDER);
   json_decref(json);
 
@@ -242,10 +245,11 @@ char * APIENTRY binn_to_json(void *base) {
 
 #ifdef JSON_JAVASCRIPT
 
-char * APIENTRY binn_to_javascript(void *base) {
+char * APIENTRY binn_to_javascript(void *base, int size) {
   json_t *json; char *ptr;
 
-  json = binn_to_json_obj(base);
+  json = binn_to_json_obj(base, size);
+  if (json == NULL) return NULL;
   ptr = json_dumps(json, JSON_PRESERVE_ORDER | JSON_JAVASCRIPT);
   json_decref(json);
 

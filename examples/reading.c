@@ -9,10 +9,14 @@ For more examples check https://github.com/liteserver/binn/blob/master/usage.md
 ** option 1: use the raw buffer pointer
 */
 
-void read_example_1(void *buf) {
+void read_example_1(void *buf, int size) {
   int id;
   char *name;
   double price;
+
+  /* check the buffer integrity before reading it, as recommended in the README */
+  if (size < 4) return;
+  if (binn_is_valid_ex(buf, NULL, NULL, &size) == FALSE) return;
 
   id = binn_object_int32(buf, "id");
   name = binn_object_str(buf, "name");
@@ -24,13 +28,13 @@ void read_example_1(void *buf) {
 ** option 2: load the raw buffer to a binn pointer
 */
 
-void read_example_2(void *buf) {
+void read_example_2(void *buf, int size) {
   int id;
   char *name;
   double price;
   binn *obj;
 
-  obj = binn_open(buf);
+  obj = binn_open_ex(buf, size);
   if (obj == 0) return;
 
   id = binn_object_int32(obj, "id");

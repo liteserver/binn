@@ -195,7 +195,7 @@ loc_double:
 
 }
 
-BINN_PRIVATE char* binn_to_json(void *base) {
+char * APIENTRY binn_to_json(void *base, int size) {
   strbuf_t sb;
   strbuf_init(&sb);
 
@@ -203,7 +203,10 @@ BINN_PRIVATE char* binn_to_json(void *base) {
     binn_to_json_obj((binn*)base, &sb);
   } else {
     binn item;
-    binn_load(base, &item);
+    if (binn_load_ex(base, size, &item) == FALSE) {
+      free(sb.data);
+      return NULL;
+    }
     binn_to_json_obj(&item, &sb);
   }
 

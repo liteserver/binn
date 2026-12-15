@@ -1780,6 +1780,12 @@ void test3() {
   assert(count == 15);
   assert(size > MIN_BINN_SIZE);
   assert(size == obj->size);
+  // test all the buffer, with the informed size (secure function)
+  size = obj->size;
+  assert(binn_is_valid_ex(ptr, NULL, NULL, &size) == TRUE);
+  assert(size == obj->size);
+  size = obj->size + 1;
+  assert(binn_is_valid_ex(ptr, NULL, NULL, &size) == FALSE);
 
   ptr = binn_ptr(map);
   assert(ptr != NULL);
@@ -1797,6 +1803,12 @@ void test3() {
   assert(count == 11);
   assert(size > MIN_BINN_SIZE);
   assert(size == map->size);
+  // test all the buffer, with the informed size (secure function)
+  size = map->size;
+  assert(binn_is_valid_ex(ptr, NULL, NULL, &size) == TRUE);
+  assert(size == map->size);
+  size = map->size + 1;
+  assert(binn_is_valid_ex(ptr, NULL, NULL, &size) == FALSE);
 
   ptr = binn_ptr(list);
   assert(ptr != NULL);
@@ -1815,6 +1827,12 @@ void test3() {
   assert(header_size >= MIN_BINN_SIZE && header_size <= MAX_BINN_HEADER);
   assert(size > MIN_BINN_SIZE);
   assert(size == list->size);
+  // test all the buffer, with the informed size (secure function)
+  size = list->size;
+  assert(binn_is_valid_ex(ptr, NULL, NULL, &size) == TRUE);
+  assert(size == list->size);
+  size = list->size + 1;
+  assert(binn_is_valid_ex(ptr, NULL, NULL, &size) == FALSE);
 
 
 
