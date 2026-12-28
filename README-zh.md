@@ -228,14 +228,11 @@ make test
 
 `binn_load` 和 `binn_open` 不安全且已弃用：它们不知道缓冲区的大小
 
-除了检查缓冲区的有效性之外，我们建议丢弃小于4字节的消息，尽管3字节的消息（空列表）也是有效的。这是在缩小序列化时引入的一个缺陷所致。
-
 以下是可使用的检查示例：
 
 ```c
 void on_new_message(char *msg, int size) {
   /* 丢弃无效的消息 */
-  if (size < 4) return;
   if (binn_is_valid_ex(msg, NULL, NULL, &size) == FALSE) return;
   /* 消息有效 */
   ...

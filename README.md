@@ -228,15 +228,11 @@ Prefer the secure functions that take the buffer size:
 
 `binn_load` and `binn_open` are unsecure and deprecated: they don't know the buffer size
 
-Apart from checking for a valid buffer, we recommend to discard messages smaller than 4 bytes, despite messages with just
-3 bytes (an empty list) being valid. This is due to a bug that was introduced when making the serialization smaller.
-
 Here is an example of check to use:
 
 ```c
 void on_new_message(char *msg, int size) {
   /* discard invalid messages */
-  if (size < 4) return;
   if (binn_is_valid_ex(msg, NULL, NULL, &size) == FALSE) return;
   /* the message is valid */
   ...

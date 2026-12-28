@@ -228,14 +228,11 @@ test/win32 폴더의 프로젝트를 사용하세요
 
 `binn_load`와 `binn_open`은 안전하지 않으며 지원이 중단되었습니다: 버퍼 크기를 알 수 없습니다
 
-유효한 버퍼 검사 외에도, 3바이트 메시지(빈 리스트)가 유효하긴 하지만 4바이트 미만의 메시지는 폐기할 것을 권장합니다. 이는 직렬화를 작게 만들 때 도입된 버그 때문입니다.
-
 검사 사용 예:
 
 ```c
 void on_new_message(char *msg, int size) {
   /* 유효하지 않은 메시지는 폐기 */
-  if (size < 4) return;
   if (binn_is_valid_ex(msg, NULL, NULL, &size) == FALSE) return;
   /* 메시지가 유효함 */
   ...
