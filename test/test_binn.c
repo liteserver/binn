@@ -670,7 +670,7 @@ void test1() {
     *p2 = 'A'; p2++;
   }
   *p2 = '\0';
-  assert(strlen(ptr) == fix_size - 1);
+  assert((int) strlen(ptr) == fix_size - 1);
 
   assert(binn_object_set(obj1, "v2", BINN_STRING, ptr, 0) == FALSE); // it fails because it uses a pre-allocated memory block
 
@@ -985,7 +985,7 @@ void test2(BOOL use_int_compression) {
   assert(value.writable == FALSE);
   assert(value.type == BINN_STRING);
   assert(value.ptr != 0);
-  assert(value.size == strlen(str_list));
+  assert(value.size == (int) strlen(str_list));
   assert(strcmp(value.ptr, str_list) == 0);
   assert(value.count == 0);
 
@@ -996,7 +996,7 @@ void test2(BOOL use_int_compression) {
   assert(value.header == BINN_MAGIC);
   assert(value.writable == FALSE);
   assert(value.type == BINN_STRING);
-  assert(value.size == strlen(str_map));
+  assert(value.size == (int) strlen(str_map));
   assert(strcmp(value.ptr, str_map) == 0);
   assert(value.count == 0);
 
@@ -1007,7 +1007,7 @@ void test2(BOOL use_int_compression) {
   assert(value.header == BINN_MAGIC);
   assert(value.writable == FALSE);
   assert(value.type == BINN_STRING);
-  assert(value.size == strlen(str_obj));
+  assert(value.size == (int) strlen(str_obj));
   assert(strcmp(value.ptr, str_obj) == 0);
   assert(value.count == 0);
 
@@ -1359,7 +1359,7 @@ void test3() {
     *p2 = 'A'; p2++;
   }
   *p2 = '\0';
-  assert(strlen(ptr) == fix_size - 1);
+  assert((int) strlen(ptr) == fix_size - 1);
 
   assert(binn_object_set(obj1, "v2", BINN_STRING, ptr, 0) == FALSE); // it fails because it uses a pre-allocated memory block
 
@@ -1442,7 +1442,7 @@ void test3() {
   assert(pint32 != NULL);
   assert(type == BINN_UINT32);
   //assert(size > 0);
-  assert(*pint32 == vuint32);
+  assert((unsigned int) *pint32 == vuint32);
 
 
 
@@ -1691,7 +1691,7 @@ void test3() {
   assert(p2 != NULL);
   assert(type == BINN_STRING);
   assert(size == fix_size - 1);
-  assert(strlen(p2) == fix_size - 1);
+  assert((int) strlen(p2) == fix_size - 1);
   assert(p2[0] == 'A');
   assert(p2[1] == 'A');
   assert(p2[500] == 'A');
