@@ -453,13 +453,18 @@ binn * APIENTRY binn_open_ex(const void *data, int size) {
 /***************************************************************************/
 
 BINN_PRIVATE int binn_get_ptr_type(const void *ptr) {
+  unsigned int magic;
 
   if (ptr == NULL) return 0;
 
-  switch (*(unsigned int *)ptr) {
-  case BINN_MAGIC:
+  // a serialized container never starts with the first byte of the magic number,
+  // so we can avoid reading past short buffers and misaligned reads
+  if (*(const unsigned char *)ptr != (unsigned char)BINN_MAGIC) return BINN_BUFFER;
+
+  memcpy(&magic, ptr, sizeof(magic));
+  if (magic == BINN_MAGIC) {
     return BINN_STRUCT;
-  default:
+  } else {
     return BINN_BUFFER;
   }
 
@@ -468,15 +473,7 @@ BINN_PRIVATE int binn_get_ptr_type(const void *ptr) {
 /***************************************************************************/
 
 BOOL APIENTRY binn_is_struct(const void *ptr) {
-
-  if (ptr == NULL) return FALSE;
-
-  if ((*(unsigned int *)ptr) == BINN_MAGIC) {
-    return TRUE;
-  } else {
-    return FALSE;
-  }
-
+  return binn_get_ptr_type(ptr) == BINN_STRUCT;
 }
 
 /***************************************************************************/

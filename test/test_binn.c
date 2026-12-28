@@ -1919,6 +1919,51 @@ void test_invalid_binn() {
 
 /*************************************************************************************/
 
+void test_short_container() {
+
+  char *ptr;
+  binn *list;
+  int type, count, size;
+
+  puts("testing short container (3 bytes)...");
+  puts("  issue #52: binn_type and binn_count must not read past a 3-byte container");
+
+  // an empty list is 3 bytes long: [1:type][1:size][1:count]
+  ptr = malloc(3);
+  assert(ptr != NULL);
+  memcpy(ptr, "\xE0\x03\x00", 3);
+
+  size = 3;
+  assert(binn_is_valid_ex(ptr, NULL, NULL, &size) == TRUE);
+  assert(size == 3);
+
+  type = binn_type(ptr);
+  assert(type == BINN_LIST);
+
+  count = binn_count(ptr);
+  assert(count == 0);
+
+  size = binn_size(ptr);
+  assert(size == 3);
+
+  assert(binn_ptr(ptr) == ptr);
+
+  assert(binn_is_struct(ptr) == FALSE);
+
+  free(ptr);
+
+  // the struct detection must keep working
+  list = binn_list();
+  assert(binn_is_struct(list) == TRUE);
+  assert(binn_type(list) == BINN_LIST);
+  binn_free(list);
+
+  puts("OK");
+
+}
+
+/*************************************************************************************/
+
 int main() {
 
   puts("\nStarting the unit/regression tests...\n");
@@ -1943,6 +1988,8 @@ int main() {
   test3();
 
   test_invalid_binn();
+
+  test_short_container();
 
   puts("\nAll tests pass! :)\n");
   return 0;
