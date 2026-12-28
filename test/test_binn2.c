@@ -1885,14 +1885,14 @@ void test_binn_iter(BOOL use_int_compression) {
   ptr = binn_ptr(list);
   assert(ptr != 0);
   assert(binn_iter_init(&iter, ptr, BINN_LIST));
-  assert(iter.pnext > ptr);
-  assert(iter.plimit > ptr);
+  assert(iter.pnext > (unsigned char *) ptr);
+  assert(iter.plimit > (unsigned char *) ptr);
   assert(iter.count == 12);
   assert(iter.current == 0);
 
   assert(binn_list_next(&iter, &value) == TRUE);
-  assert(iter.pnext > ptr);
-  assert(iter.plimit > ptr);
+  assert(iter.pnext > (unsigned char *) ptr);
+  assert(iter.plimit > (unsigned char *) ptr);
   assert(iter.count == 12);
   assert(iter.current == 1);
   assert(value.type == BINN_INT8);
@@ -1984,14 +1984,14 @@ void test_binn_iter(BOOL use_int_compression) {
   ptr = binn_ptr(obj);
   assert(ptr != 0);
   assert(binn_iter_init(&iter, ptr, BINN_OBJECT));
-  assert(iter.pnext > ptr);
-  assert(iter.plimit > ptr);
+  assert(iter.pnext > (unsigned char *) ptr);
+  assert(iter.plimit > (unsigned char *) ptr);
   assert(iter.count == 12);
   assert(iter.current == 0);
 
   assert(binn_object_next(&iter, key, &value) == TRUE);
-  assert(iter.pnext > ptr);
-  assert(iter.plimit > ptr);
+  assert(iter.pnext > (unsigned char *) ptr);
+  assert(iter.plimit > (unsigned char *) ptr);
   assert(iter.count == 12);
   assert(iter.current == 1);
   assert(value.type == BINN_INT8);
@@ -2108,14 +2108,14 @@ void test_binn_iter(BOOL use_int_compression) {
   ptr = binn_ptr(map);
   assert(ptr != 0);
   assert(binn_iter_init(&iter, ptr, BINN_MAP));
-  assert(iter.pnext > ptr);
-  assert(iter.plimit > ptr);
+  assert(iter.pnext > (unsigned char *) ptr);
+  assert(iter.plimit > (unsigned char *) ptr);
   assert(iter.count == 12);
   assert(iter.current == 0);
 
   assert(binn_map_next(&iter, &id, &value) == TRUE);
-  assert(iter.pnext > ptr);
-  assert(iter.plimit > ptr);
+  assert(iter.pnext > (unsigned char *) ptr);
+  assert(iter.plimit > (unsigned char *) ptr);
   assert(iter.count == 12);
   assert(iter.current == 1);
   assert(value.type == BINN_INT8);
